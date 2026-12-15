@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1200
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tobaccomanufacturingontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1200")
+  (:iri-base "https://itonami.cloud/ns/tobacco-manufacturing-ontology#")
+
+  (class :tobacco-manufacturing-ontology/ManufacturingBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-manufacturing-ontology/DomainGovernedArtifact])
+    (:primary-key :tobacco-manufacturing-ontology/batchId)
+    (:required [:tobacco-manufacturing-ontology/batchId :tobacco-manufacturing-ontology/productCode :tobacco-manufacturing-ontology/quantityUnits :tobacco-manufacturing-ontology/productionDate :tobacco-manufacturing-ontology/status :tobacco-manufacturing-ontology/exciseTaxAmount :tobacco-manufacturing-ontology/governorApproved :tobacco-manufacturing-ontology/operationId :tobacco-manufacturing-ontology/auditEntryId :tobacco-manufacturing-ontology/draftId])
+    (:invariant "No manufacturing batch may transition to dispatched status unless a corresponding GovernorAuditEntry exists with governorDecision equal to a")
+    (:meaning "governor"))
+
+  (class :tobacco-manufacturing-ontology/ProductionEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-manufacturing-ontology/DomainGovernedArtifact])
+    (:primary-key :tobacco-manufacturing-ontology/equipmentId)
+    (:required [:tobacco-manufacturing-ontology/equipmentId :tobacco-manufacturing-ontology/equipmentName :tobacco-manufacturing-ontology/maintenanceIntervalDays :tobacco-manufacturing-ontology/lastMaintenanceDate :tobacco-manufacturing-ontology/operationalStatus :tobacco-manufacturing-ontology/roboticCapability :tobacco-manufacturing-ontology/batchId])
+    (:invariant "The TobaccoOps-LLM advisor may only produce AdvisorDraft artifacts; it must never directly mutate ManufacturingBatch, ProductionEquipment, o")
+    (:meaning "advisor"))
+
+  (class :tobacco-manufacturing-ontology/ExciseComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-manufacturing-ontology/DomainGovernedArtifact])
+    (:primary-key :tobacco-manufacturing-ontology/complianceId)
+    (:required [:tobacco-manufacturing-ontology/complianceId :tobacco-manufacturing-ontology/regulatoryJurisdiction :tobacco-manufacturing-ontology/filingDate :tobacco-manufacturing-ontology/healthWarningVerified :tobacco-manufacturing-ontology/controlledSubstanceAuditScore :tobacco-manufacturing-ontology/escalationRequired :tobacco-manufacturing-ontology/batchId])
+    (:invariant "Every ManufacturingBatch must have at least one linked ExciseComplianceRecord with a non-null exciseTaxAmount before the batch can be marked")
+    (:meaning "compliance"))
+
+  (class :tobacco-manufacturing-ontology/WarehouseOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-manufacturing-ontology/DomainGovernedArtifact])
+    (:primary-key :tobacco-manufacturing-ontology/operationId)
+    (:required [:tobacco-manufacturing-ontology/operationId :tobacco-manufacturing-ontology/warehouseZone :tobacco-manufacturing-ontology/robotUnitId :tobacco-manufacturing-ontology/dispatchTimestamp :tobacco-manufacturing-ontology/accidentFreeLedgerEntry :tobacco-manufacturing-ontology/throughputRate])
+    (:invariant "A WarehouseOperation may only be dispatched to a robotUnitId whose associated ProductionEquipment has roboticCapability equal to true and op")
+    (:meaning "robotics"))
+
+  (class :tobacco-manufacturing-ontology/GovernorAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-manufacturing-ontology/DomainGovernedArtifact])
+    (:primary-key :tobacco-manufacturing-ontology/auditEntryId)
+    (:required [:tobacco-manufacturing-ontology/auditEntryId :tobacco-manufacturing-ontology/governorDecision :tobacco-manufacturing-ontology/decisionTimestamp :tobacco-manufacturing-ontology/reasoningTrace :tobacco-manufacturing-ontology/linkedBatchId :tobacco-manufacturing-ontology/accidentFree])
+    (:invariant "Once a GovernorAuditEntry is created, its governorDecision, decisionTimestamp, and accidentFree fields must never be modified. Corrections r")
+    (:meaning "audit"))
+
+  (class :tobacco-manufacturing-ontology/AdvisorDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:tobacco-manufacturing-ontology/DomainGovernedArtifact])
+    (:primary-key :tobacco-manufacturing-ontology/draftId)
+    (:required [:tobacco-manufacturing-ontology/draftId :tobacco-manufacturing-ontology/draftType :tobacco-manufacturing-ontology/generatedTimestamp :tobacco-manufacturing-ontology/confidenceScore :tobacco-manufacturing-ontology/submittedForReview :tobacco-manufacturing-ontology/reviewOutcome])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A draft artifact produced by the TobaccoOps-LLM advisor containing proposed batch logging, maintenance schedules, or compliance escalations pending governor review."))
+
+  (relation :tobacco-manufacturing-ontology/batchContainsEquipment
+    (:from :tobacco-manufacturing-ontology/ManufacturingBatch)
+    (:to :tobacco-manufacturing-ontology/ProductionEquipment)
+    (:foreign-key :tobacco-manufacturing-ontology/batchId))
+
+  (relation :tobacco-manufacturing-ontology/batchRequiresCompliance
+    (:from :tobacco-manufacturing-ontology/ManufacturingBatch)
+    (:to :tobacco-manufacturing-ontology/ExciseComplianceRecord)
+    (:foreign-key :tobacco-manufacturing-ontology/batchId))
+
+  (relation :tobacco-manufacturing-ontology/warehouseHandlesBatch
+    (:from :tobacco-manufacturing-ontology/WarehouseOperation)
+    (:to :tobacco-manufacturing-ontology/ManufacturingBatch)
+    (:foreign-key :tobacco-manufacturing-ontology/operationId))
+
+  (relation :tobacco-manufacturing-ontology/governorReviewsAudit
+    (:from :tobacco-manufacturing-ontology/GovernorAuditEntry)
+    (:to :tobacco-manufacturing-ontology/ManufacturingBatch)
+    (:foreign-key :tobacco-manufacturing-ontology/auditEntryId))
+
+  (relation :tobacco-manufacturing-ontology/advisorDraftsForBatch
+    (:from :tobacco-manufacturing-ontology/AdvisorDraft)
+    (:to :tobacco-manufacturing-ontology/ManufacturingBatch)
+    (:foreign-key :tobacco-manufacturing-ontology/draftId))
+
+  (action :tobacco-manufacturing-ontology/approve-manufacturing-batch
+    (:target :tobacco-manufacturing-ontology/ManufacturingBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the governorApproved flag to true on a manufacturing batch after the independent governor has reviewed and approved the batch for production dispatch."))
+
+  (action :tobacco-manufacturing-ontology/schedule-equipment-maintenance
+    (:target :tobacco-manufacturing-ontology/ProductionEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the lastMaintenanceDate timestamp and resets the operationalStatus to active for a piece of production equipment following a completed maintenance event."))
+
+  (action :tobacco-manufacturing-ontology/file-excise-compliance
+    (:target :tobacco-manufacturing-ontology/ExciseComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new excise compliance filing by setting the filingDate timestamp and recording the healthWarningVerified and controlledSubstanceAuditScore values."))
+
+  (action :tobacco-manufacturing-ontology/dispatch-warehouse-operation
+    (:target :tobacco-manufacturing-ontology/WarehouseOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a robotic unit to a warehouse operation by setting the robotUnitId and recording the dispatchTimestamp for robotic execution."))
+
+  (action :tobacco-manufacturing-ontology/submit-advisor-draft-for-review
+    (:target :tobacco-manufacturing-ontology/AdvisorDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an advisor-generated draft as submittedForReview true, routing it to the independent tobacco manufacturing governor for approval or rejection."))
+
+)
