@@ -1,6 +1,6 @@
-export { AdvisorDraft } from './objects/AdvisorDraft.js';
-export { ExciseComplianceRecord } from './objects/ExciseComplianceRecord.js';
-export { GovernorAuditEntry } from './objects/GovernorAuditEntry.js';
-export { ManufacturingBatch } from './objects/ManufacturingBatch.js';
-export { ProductionEquipment } from './objects/ProductionEquipment.js';
-export { WarehouseOperation } from './objects/WarehouseOperation.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic1200ConceptNode } from './objects/Isic1200ConceptNode.js';
+export { Isic1200CrosswalkEdge } from './objects/Isic1200CrosswalkEdge.js';
+export { Isic1200Receipt } from './objects/Isic1200Receipt.js';
+export { Isic1200SchemeEntry } from './objects/Isic1200SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

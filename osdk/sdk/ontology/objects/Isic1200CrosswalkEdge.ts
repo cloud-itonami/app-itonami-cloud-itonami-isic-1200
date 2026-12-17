@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManufacturingBatch } from './ManufacturingBatch.js';
+import type { Isic1200ConceptNode } from './Isic1200ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorAuditEntry {
+export namespace Isic1200CrosswalkEdge {
   export type PropertyKeys =
-    | 'accidentFree'
-    | 'auditEntryId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionTimestamp'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorDecision'
-    | 'linkedBatchId'
-    | 'reasoningTrace'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditedBatches: ManufacturingBatch.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1200ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccidentFree'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accidentFree: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuditEntryId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly auditEntryId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +58,9 @@ export namespace GovernorAuditEntry {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionTimestamp'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionTimestamp: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace GovernorAuditEntry {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorDecision'
+     *   display name: 'MappingRelation'
      */
-    readonly governorDecision: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedBatchId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly linkedBatchId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReasoningTrace'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reasoningTrace: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace GovernorAuditEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorAuditEntry, GovernorAuditEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1200CrosswalkEdge, Isic1200CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorAuditEntry.Props = keyof GovernorAuditEntry.Props,
-  > = $Osdk.Instance<GovernorAuditEntry, OPTIONS, K>;
+    K extends keyof Isic1200CrosswalkEdge.Props = keyof Isic1200CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1200CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorAuditEntry.Props = keyof GovernorAuditEntry.Props,
+    K extends keyof Isic1200CrosswalkEdge.Props = keyof Isic1200CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorAuditEntry extends $ObjectTypeDefinition {
+export interface Isic1200CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorAuditEntry';
-  primaryKeyApiName: 'auditEntryId';
+  apiName: 'Isic1200CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorAuditEntry.ObjectSet;
-    props: GovernorAuditEntry.Props;
-    linksType: GovernorAuditEntry.Links;
-    strictProps: GovernorAuditEntry.StrictProps;
-    requiredProps: 'auditEntryId';
-    apiName: 'GovernorAuditEntry';
-    description: 'An immutable audit ledger entry recording a decision made by the independent tobacco manufacturing governor, ensuring accident-free and compliant operations.';
-    displayName: 'Governor Audit Entry';
+    objectSet: Isic1200CrosswalkEdge.ObjectSet;
+    props: Isic1200CrosswalkEdge.Props;
+    linksType: Isic1200CrosswalkEdge.Links;
+    strictProps: Isic1200CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1200CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1200 concepts to external registries.';
+    displayName: 'ISIC-1200 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface GovernorAuditEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedBatches: $ObjectMetadata.Link<ManufacturingBatch, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic1200ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'auditEntryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccidentFree'
+       *   display name: 'CanonicalTargetId'
        */
-      accidentFree: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuditEntryId'
+       *   display name: 'ConceptNodeId'
        */
-      auditEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +193,9 @@ export interface GovernorAuditEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionTimestamp'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface GovernorAuditEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorDecision'
+       *   display name: 'MappingRelation'
        */
-      governorDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedBatchId'
+       *   display name: 'OntologyVerificationState'
        */
-      linkedBatchId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReasoningTrace'
+       *   display name: 'RepositoryAnchorId'
        */
-      reasoningTrace: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface GovernorAuditEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorAuditEntry';
+    rid: 'ri.Isic1200CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'auditEntryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorAuditEntry = {
+export const Isic1200CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernorAuditEntry',
+  apiName: 'Isic1200CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'auditEntryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorAuditEntry',
+    rid: 'ri.Isic1200CrosswalkEdge',
   },
-} satisfies GovernorAuditEntry & { internalDoNotUseMetadata: { rid: string } } as GovernorAuditEntry;
+} satisfies Isic1200CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1200CrosswalkEdge;
