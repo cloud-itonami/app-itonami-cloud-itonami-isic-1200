@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManufacturingBatch } from './ManufacturingBatch.js';
+import type { Isic1200SchemeEntry } from './Isic1200SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WarehouseOperation {
+export namespace Isic1200Receipt {
   export type PropertyKeys =
-    | 'accidentFreeLedgerEntry'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchTimestamp'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operationId'
-    | 'robotUnitId'
-    | 'throughputRate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'warehouseZone';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly handledBatches: ManufacturingBatch.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1200SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccidentFreeLedgerEntry'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accidentFreeLedgerEntry: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchTimestamp'
-     */
-    readonly dispatchTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +70,39 @@ export namespace WarehouseOperation {
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotUnitId'
+     *   display name: 'ReceiptId'
      */
-    readonly robotUnitId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ThroughputRate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly throughputRate: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace WarehouseOperation {
     /**
      *   property status: active
      *
-     *   display name: 'WarehouseZone'
+     *   display name: 'VerifiedAt'
      */
-    readonly warehouseZone: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WarehouseOperation, WarehouseOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1200Receipt, Isic1200Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WarehouseOperation.Props = keyof WarehouseOperation.Props,
-  > = $Osdk.Instance<WarehouseOperation, OPTIONS, K>;
+    K extends keyof Isic1200Receipt.Props = keyof Isic1200Receipt.Props,
+  > = $Osdk.Instance<Isic1200Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WarehouseOperation.Props = keyof WarehouseOperation.Props,
+    K extends keyof Isic1200Receipt.Props = keyof Isic1200Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WarehouseOperation extends $ObjectTypeDefinition {
+export interface Isic1200Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WarehouseOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isic1200Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WarehouseOperation.ObjectSet;
-    props: WarehouseOperation.Props;
-    linksType: WarehouseOperation.Links;
-    strictProps: WarehouseOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'WarehouseOperation';
-    description: 'A robotic warehouse handling operation covering storage, retrieval, and dispatch of tobacco product batches under governor supervision.';
-    displayName: 'Warehouse Operation';
+    objectSet: Isic1200Receipt.ObjectSet;
+    props: Isic1200Receipt.Props;
+    linksType: Isic1200Receipt.Links;
+    strictProps: Isic1200Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1200Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1200.';
+    displayName: 'ISIC-1200 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,30 @@ export interface WarehouseOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      handledBatches: $ObjectMetadata.Link<ManufacturingBatch, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1200SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccidentFreeLedgerEntry'
+       *   display name: 'CanonicalTargetId'
        */
-      accidentFreeLedgerEntry: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchTimestamp'
-       */
-      dispatchTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +205,39 @@ export interface WarehouseOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotUnitId'
+       *   display name: 'ReceiptId'
        */
-      robotUnitId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThroughputRate'
+       *   display name: 'RepositoryAnchorId'
        */
-      throughputRate: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface WarehouseOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WarehouseZone'
+       *   display name: 'VerifiedAt'
        */
-      warehouseZone: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WarehouseOperation';
+    rid: 'ri.Isic1200Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WarehouseOperation = {
+export const Isic1200Receipt = {
   type: 'object',
-  apiName: 'WarehouseOperation',
+  apiName: 'Isic1200Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WarehouseOperation',
+    rid: 'ri.Isic1200Receipt',
   },
-} satisfies WarehouseOperation & { internalDoNotUseMetadata: { rid: string } } as WarehouseOperation;
+} satisfies Isic1200Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1200Receipt;
